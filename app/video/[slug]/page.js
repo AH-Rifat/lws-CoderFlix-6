@@ -5,6 +5,7 @@ import videos from "../../database/videos.json";
 import SimilarVideos from "@/app/components/SimilarVideos";
 import { Suspense } from "react";
 import Loading from "@/app/loading";
+import NotFound from "@/app/components/NotFound"; // Import NotFound component
 
 export default function Details() {
   const { slug } = useParams();
@@ -45,6 +46,11 @@ export default function Details() {
   };
 
   const video = videos.find((video) => generateSlug(video.videoTitle) === slug);
+
+  // If video is not found, render the NotFound component
+  if (!video) {
+    return <NotFound />;
+  }
 
   return (
     <>
