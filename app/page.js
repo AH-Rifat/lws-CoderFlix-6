@@ -1,10 +1,12 @@
+import { Suspense } from "react";
 import VideoCard from "./components/VideoCard";
 import videos from "./database/videos.json";
+import Loading from "./loading";
 
 export default function Home() {
   return (
     <>
-      <>
+      <Suspense fallback={<Loading />}>
         {/* Main Content */}
         <main className="px-4 py-6 md:px-6 lg:px-8">
           {/* Video Grid */}
@@ -14,7 +16,7 @@ export default function Home() {
             ))}
           </div>
         </main>
-      </>
+      </Suspense>
     </>
   );
 }
